@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="stylesheet" href="src/style.css">
+    <script src="https://unpkg.com/akar-icons-fonts"></script>
+    <script src="src/md5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <div class="navbar" id="navbar">
+        <ul>
+            <li><a href="index.html"><i class="ai-home-alt1"></i><span>Home</span></a></li>
+            <li><a href="loginPage.html"><i class="ai-circle-chevron-right"></i><span>Login</span></a></li>
+            <li><a href="registration.html"><i class="ai-person-add"></i><span>Registration</span></a></li>
+            <li><a href="productItem.html"><i class="ai-shipping-box-v1"></i><span>Products</span></a></li>
+        </ul>
+    </div>
+
+    <div class="Forms">
+        <div class="content">
+            <h2>Registration</h2>
+            <div class="form" id="form">
+                <div class="inputBox">
+                    <input type="text" name="username" id="username" required> <i>Username</i>
+                </div>
+                <div class="inputBox">
+                    <input type="password" name="password" id="password" required> <i>Password</i>
+                </div>
+                <div class="inputBox">
+                    <input type="password" name="passwordRe" id="passwordRe" required> <i>Confirm Password</i>
+                </div>
+                <div class="inputBox">
+                    <select name="gender" id="gender" class="gender">
+                        <option value="" selected disabled></option>
+                        <option value="male">Male</option>
+                        <option value="femal">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <i>Gender</i>
+                </div>
+                <div class="inputBox">
+                    <input type="date" id="birthday" name="birthday">
+                    <i>Date of Birth</i>
+                </div>
+                <div class="links"> <a href="#" id="reset">Clean</a> <a href="loginPage.html">Login</a>
+                </div>
+                <div class="inputBox">
+                    <input type="submit" value="Sign Up" id="signup">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="background-grid">
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span>
+    </div>
+</body>
+<script>
+    var button = document.getElementById('signup');
+    button.addEventListener('click', signup);
+    function signup() {
+        if (localStorage.getItem("userInfo") === null) {
+            localStorage.userInfo = "{}";
+        }
+        if (checkPw()) {
+            var username = document.getElementById("username").value;
+            var jsonfile = JSON.parse(localStorage.userInfo);
+            if (jsonfile.hasOwnProperty(username)) {
+                updateUser(username);
+                Swal.fire({
+                    icon: "success",
+                    title: "Your account is updated",
+                    footer: 'Redirecting to <a href="loginPage.html"><b>Login</b></a> page',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            } else {
+                updateUser(username);
+                Swal.fire({
+                    icon: "success",
+                    title: "Your account is created",
+                    footer: 'Redirecting to <a href="loginPage.html"><b>Login</b></a> page',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            }
+            setTimeout(function () {
+                window.location.href = "loginPage.html";
+            }, 3000);
+
+        }
+    }
+    function checkPw() {
+        var pw1 = document.getElementById('password').value;
+        var pw2 = document.getElementById('passwordRe').value;
+        if (pw1 == pw2) {
+            if (pw1.length > 3) {
+                return true;
+            } else {
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    text: "Your password should be longer than 4 characters"
+                });
+            }
+        } else {
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Two password are not equal, please re-enter"
+            });
+            return false;
+        }
+    }
+    function updateUser(name) {
+        var jsonfile = JSON.parse(localStorage.userInfo);
+        jsonfile[name] = {
+            username: name,
+            password: md5(document.getElementById("password").value + name + "salt"),
+            gender: document.getElementById("gender").value,
+            birthday: document.getElementById("birthday").value
+        };
+        localStorage.userInfo = JSON.stringify(jsonfile);
+    }
+    var button = document.getElementById('reset');
+    button.addEventListener('click', reset);
+    function reset() {
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+        document.getElementById("passwordRe").value = "";
+        document.getElementById("gender").value = "";
+        document.getElementById("birthday").value = "";
+    }
+</script>
+
+</html>

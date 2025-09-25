@@ -1,0 +1,509 @@
+/* general setting */
+/* color setting */
+:root {
+    --background: #1a759f;
+    --navbar-color: #1a759f;
+    --color1: #610C9F;
+    --color1a: #610C9F80;
+    --color2: #ED7D31;
+    --color2a: #ED7D3180;
+    --color3: #00A9FF;
+    --color3a: #00A9FF80;
+    --color4: #557C55;
+    --color4a: #557C5580;
+}
+
+/* change with window width */
+@media (max-width:768px) and (min-width:601px) {
+    :root {
+        --navbar-color: #ff7675;
+        --background: #ff7675;
+    }
+
+    .navbar i {
+        display: none;
+    }
+}
+
+@media (max-width:600px) {
+    :root {
+        --navbar-color: #fd79a8;
+        --background: #fd79a8;
+    }
+
+    /* special settign for small size navbar with information card */
+    .navbar a span {
+        position: absolute;
+        white-space: nowrap;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        top: calc(100% + 1.5rem);
+        transform-origin: center left;
+        transform: scale(0);
+        opacity: 0;
+        transition: 0.15s ease;
+    }
+
+    .navbar a:hover span,
+    .navbar a:focus span,
+    .navbar a.active span {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    .navbar ul:has(li:nth-child(4n + 1) a:hover) span {
+        background: var(--color1a);
+    }
+
+    .navbar ul:has(li:nth-child(4n + 2) a:hover) span {
+        background: var(--color2a);
+    }
+
+    .navbar ul:has(li:nth-child(4n + 3) a:hover) span {
+        background: var(--color3a);
+    }
+
+    .navbar ul:has(li:nth-child(4n + 4) a:hover) span {
+        background: var(--color4a);
+    }
+}
+
+*,
+*:after,
+*:before {
+    box-sizing: border-box;
+}
+
+/* index page header */
+.title {
+    position: fixed;
+    pointer-events: none;
+    margin-top: 32vh;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 0 10px var(--background),
+        0 0 20px var(--background);
+    z-index: 1;
+}
+
+.title h1 {
+    font-size: 7vw;
+    margin-top: -5vw;
+}
+
+.title h3 {
+    font-size: 4vw;
+}
+
+/* navigation bar */
+/* navbar general setting */
+.navbar {
+    line-height: 1.5;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    z-index: 9;
+    position: fixed;
+    top: 5vh;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: var(--navbar-color);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.75rem;
+    border-radius: 10px;
+    box-shadow: 0 15px 35px #000;
+}
+
+/* navbar links */
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 2rem;
+    margin-right: 2rem;
+    height: 3rem;
+    border-radius: 8px;
+    position: relative;
+}
+
+.navbar li:has(a:hover) {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+}
+
+
+/* navbar cards */
+.navbar a i {
+    font-size: 1.5rem;
+    margin-right: 0.5rem;
+}
+
+/* different target color */
+.navbar ul:has(li:nth-child(4n + 1) a:hover) {
+    background: var(--color1);
+}
+
+.navbar ul:has(li:nth-child(4n + 2) a:hover) {
+    background: var(--color2);
+}
+
+.navbar ul:has(li:nth-child(4n + 3) a:hover) {
+    background: var(--color3);
+}
+
+.navbar ul:has(li:nth-child(4n + 4) a:hover) {
+    background: var(--color4);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: top;
+    min-height: 100vh;
+    background: #000;
+}
+
+/* background */
+/* background span grid setting for auto arrange */
+.background-grid {
+    position: fixed;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+/* background light flow */
+.background-grid::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#000, var(--background), #000);
+    animation: animate 5s linear infinite;
+}
+
+@keyframes animate {
+    0% {
+        transform: translateY(-300%);
+    }
+
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+/* span size change with screen width */
+.background-grid span {
+    position: relative;
+    display: block;
+    width: calc(8vw - 2px);
+    height: calc(8vw - 2px);
+    background: #181818;
+    z-index: 2;
+    transition: 1.5s;
+}
+
+@media (max-width:768px) {
+    .background-grid span {
+        width: calc(10vw - 2px);
+        height: calc(10vw - 2px);
+    }
+}
+
+@media (max-width:600px) {
+    .background-grid span {
+        width: calc(20vw - 2px);
+        height: calc(20vw - 2px);
+    }
+}
+
+/* span hover light */
+.background-grid span:hover {
+    background: var(--background);
+    box-shadow: 0 0 10px var(--background),
+        0 0 20px var(--background);
+    z-index: 3;
+    transition: 0s;
+}
+
+/* login and registration form */
+.Forms {
+    position: absolute;
+    width: 400px;
+    background: #222;
+    z-index: 8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20vh;
+    padding: 40px;
+    border-radius: 4px;
+    box-shadow: 0 15px 35px #000;
+}
+
+.Forms .content {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.Forms .content h2 {
+    font-size: 2em;
+    color: var(--background);
+    text-transform: uppercase;
+}
+
+.Forms .content .form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.Forms .content .form .inputBox {
+    position: relative;
+    width: 100%;
+}
+
+/* general setting for input box */
+.Forms .content .form .inputBox input,
+.Forms .content .form .inputBox select {
+    position: relative;
+    width: 100%;
+    background: #333;
+    border: none;
+    outline: none;
+    padding: 25px 10px 7.5px;
+    border-radius: 4px;
+    color: #fff;
+    font-weight: 500;
+    font-size: 1em;
+}
+
+/* information text animation */
+.Forms .content .form .inputBox i {
+    position: absolute;
+    left: 0;
+    padding: 15px 10px;
+    font-style: normal;
+    color: #aaa;
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+.Forms .content .form .inputBox input:focus~i,
+.Forms .content .form .inputBox input:valid~i,
+.Forms .content .form .inputBox select:hover~i,
+.Forms .content .form .inputBox select:has(option:checked:not([value=""]))~i {
+    transform: translateY(-7.5px);
+    font-size: 0.8em;
+    color: #fff;
+}
+
+/* links to login / registration page */
+.Forms .content .form .links {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.Forms .content .form .links a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.Forms .content .form .links a:nth-child(2) {
+    color: var(--background);
+    font-weight: 600;
+}
+
+/* information text animation */
+.Forms .content .form .inputBox input[type="text"]:hover,
+.Forms .content .form .inputBox input[type="text"]:focus,
+.Forms .content .form .inputBox input[type="text"]:active,
+.Forms .content .form .inputBox input[type="password"]:hover,
+.Forms .content .form .inputBox input[type="password"]:focus,
+.Forms .content .form .inputBox input[type="password"]:active {
+    box-shadow: 0 0 5px 3px var(--background);
+}
+
+/* submit button animation */
+.Forms .content .form .inputBox input[type="submit"] {
+    padding: 10px;
+    background: #222;
+    border: 2px solid var(--background);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.35em;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+}
+
+.Forms .content .form .inputBox input[type="submit"]:hover {
+    transition: 0.5s;
+    color: #000;
+    background: var(--background);
+    box-shadow: 0 0 10px var(--background),
+        0 0 20px var(--background),
+        0 0 40px var(--background);
+}
+
+.Forms .content .form .inputBox input[type="submit"]:active {
+    opacity: 0.6;
+}
+
+/* product item page */
+:root {
+    --cardColor: var(--background);
+}
+
+/* cards flow with window width */
+.productCards {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 90%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding-top: 200px;
+    min-height: 100vh;
+    column-gap: 20px;
+    row-gap: 50px;
+}
+
+/* card animation */
+.productCards .card {
+    position: relative;
+    width: 320px;
+    height: 480px;
+    background: #191919;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px #000;
+    z-index: 7;
+}
+
+.productCards .card:hover {
+    scale: 1.1;
+    transition: 0.5s;
+}
+
+.productCards .card:hover .imgBox img {
+    scale: 1.1;
+    transition: 0.5s;
+}
+
+.productCards .card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    width: 100%;
+    height: 100%;
+    background: var(--cardColor);
+    opacity: 0.8;
+    transform: skewY(345deg);
+    transition: 0.5s;
+}
+
+.productCards .card:hover::before {
+    top: -70%;
+    transform: skewY(390deg);
+}
+
+.productCards .card::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    font-weight: 600;
+    font-size: 6em;
+    color: rgba(0, 0, 0, 0.1);
+}
+
+.productCards .card .imgBox {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+    z-index: 1;
+}
+
+/* product information */
+.productCards .card .contentBox {
+    position: relative;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 2;
+}
+
+.productCards .card .contentBox h3 {
+    font-size: 18px;
+    color: white;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-top: -10px;
+}
+
+.productCards .card .contentBox h2 {
+    margin-top: -10px;
+    margin-bottom: 0px;
+}
+
+.productCards .card .contentBox .price {
+    font-size: 24px;
+    color: white;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* buy button information */
+.productCards .card .contentBox .buy {
+    position: relative;
+    top: 100px;
+    opacity: 0;
+    padding: 10px 30px;
+    margin-top: 15px;
+    color: #000000;
+    text-decoration: none;
+    background: var(--cardColor);
+    border-radius: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.5s;
+}
+
+.productCards .card:hover .contentBox .buy {
+    top: 0;
+    opacity: 1;
+}
+
+.productCards .card .imgBox img {
+    height: 280px;
+    width: auto;
+}

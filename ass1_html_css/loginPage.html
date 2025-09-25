@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="src/style.css">
+    <script src="https://unpkg.com/akar-icons-fonts"></script>
+    <script src="src/md5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <div class="navbar" id="navbar">
+        <ul>
+            <li><a href="index.html"><i class="ai-home-alt1"></i><span>Home</span></a></li>
+            <li><a href="loginPage.html"><i class="ai-circle-chevron-right"></i><span>Login</span></a></li>
+            <li><a href="registration.html"><i class="ai-person-add"></i><span>Registration</span></a></li>
+            <li><a href="productItem.html"><i class="ai-shipping-box-v1"></i><span>Products</span></a></li>
+        </ul>
+    </div>
+
+    <div class="Forms">
+        <div class="content">
+            <h2>Login</h2>
+            <div class="form" id="form">
+                <div class="inputBox">
+                    <input type="text" name="username" id="username" required> <i>Username</i>
+                </div>
+                <div class="inputBox">
+                    <input type="password" name="password" id="password" required> <i>Password</i>
+                </div>
+                <div class="links"> <a href="registration.html">Forgot Password</a> <a
+                        href="registration.html">Signup</a>
+                </div>
+                <div class="inputBox">
+                    <input type="submit" value="Login" id="login">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="background-grid">
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span>
+    </div>
+</body>
+<script>
+    var button = document.getElementById('login');
+    button.addEventListener('click', login);
+    function login() {
+        if (localStorage.getItem("userInfo") === null) {
+            localStorage.userInfo = "{}";
+        }
+        var username = document.getElementById("username").value;
+        var jsonfile = JSON.parse(localStorage.userInfo);
+        var pw = md5(document.getElementById("password").value + username + "salt");
+        // console.log(pw);
+
+        if (jsonfile.hasOwnProperty(username)) {
+            console.log(jsonfile[username]);
+            console.log(jsonfile[username].password);
+            if (pw == jsonfile[username].password) {
+                Swal.fire({
+                    icon: "success",
+                    title: "Login Success!",
+                    footer: 'Redirecting to <a href="productItem.html"><b>product</b></a> page',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+                setTimeout(function () {
+                    window.location.href = "productItem.html";
+                }, 3000);
+            } else {
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    text: "username and password don't match",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+            }
+        } else {
+            Swal.fire({
+                icon: "warning",
+                title: "Oops...",
+                text: "There is no such user, Do you want to create one?",
+                confirmButtonText: "Sign Up",
+                showCancelButton: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "registration.html";
+                }
+            });
+        }
+    }
+</script>
+
+</html>

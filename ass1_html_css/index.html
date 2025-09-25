@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael's treasure chest</title>
+    <link rel="stylesheet" href="src/style.css">
+    <script src="https://unpkg.com/akar-icons-fonts"></script>
+    <script src="src/anime.min.js"></script>
+</head>
+
+<body>
+    <div class="navbar">
+        <ul>
+            <li><a href="index.html"><i class="ai-home-alt1"></i><span>Home</span></a></li>
+            <li><a href="loginPage.html"><i class="ai-circle-chevron-right"></i><span>Login</span></a></li>
+            <li><a href="registration.html"><i class="ai-person-add"></i><span>Registration</span></a></li>
+            <li><a href="productItem.html"><i class="ai-shipping-box-v1"></i><span>Products</span></a></li>
+        </ul>
+    </div>
+        <div class="title" id="title">
+            <h3>Welcome to</h3>
+            <h1>Michael's treasure chest</h1>
+        </div>
+    <div class="background-grid" id="background-grid">
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span>
+        <span></span>
+    </div>
+
+</body>
+<script>
+    var backgroundColor = "";
+    if (window.innerWidth < 768) {
+        if (window.innerWidth < 600) {
+            backgroundColor = "#fd79a8";
+        } else {
+            backgroundColor = "#ff7675";
+        }
+    } else {
+        backgroundColor = "#1a759f";
+    };
+    let animateBlocks = () => {
+        anime({
+            targets: ".background-grid span",
+            translateX: () => {
+                return anime.random(-100, 100);
+            },
+            translateY: () => {
+                return anime.random(-100, 100);
+            },
+            scale: () => {
+                return anime.random(0.5, 1.5);
+            },
+            rotate: function () { return anime.random(-360, 360); },
+            easing: "linear",
+            duration: 1000,
+            boxShadow: "0 0 10px #181818",
+            opacity: function () { return anime.random(0.5, 0.8); },
+            delay: function () { return anime.random(0, 2000); },
+            // complete: animateBlocks,
+        });
+    };
+    window.addEventListener("click", animateBlocks);
+    // window.addEventListener("scroll", animateBlocks);
+</script>
+
+</html>
